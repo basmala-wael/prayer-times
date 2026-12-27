@@ -1,0 +1,73 @@
+name: prayer-push-chain
+
+# نفس شغل notify.yml بالظبط، بس بيشغّل نفسه بنفسه في الآخر.
+# السبب: جدولة GitHub (schedule) مش مضمونة، وبتتأخر أو بتسيب تشغيلات.
+# كل تشغيل بيحسب الصلاة الجاية، بينام لحد دقيقتها، يبعت، وبعدين
+# بيطلب من GitHub تشغيل النسخة اللي بعده — فالسلسلة بتكمل لوحدها.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: prayer-push
+  cancel-in-progress: true
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: install web-push
+        run: npm install --no-save --no-audit --no-fund web-push@3.6.7
+
+      - name: notify
+        env:
+          VAPID_PUBLIC: ${{ vars.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_SUBJECT: ${{ vars.VAPID_SUBJECT }}
+          LIST_URL: ${{ secrets.LIST_URL }}
+          TEST: ${{ github.event.inputs.test }}
+        run: node notify.mjs
+
+      # GitHub بيوقف الـ scheduled workflows بعد 60 يوم من غير أي نشاط في الريبو،
+      # فالخطوة دي بتعمل commit خفيف مرة كل يوم عشان تفضل شغالة.
+      - name: heartbeat
+        if: success()
+        run: |
+          if [ -f .heartbeat ]; then
+            last=$(cat .heartbeat)
+            now=$(date -u +%s)
+            lastts=$(date -u -d "$last" +%s 2>/dev/null || echo 0)
+            if [ $((now - lastts)) -lt 72000 ]; then
+              echo "heartbeat is fresh, nothing to do"
+              exit 0
+            fi
+          fi
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > .heartbeat
+          git config user.name "prayer-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add .heartbeat
+          git commit -m "heartbeat" || exit 0
+          git push || true
+
+      # السلسلة: نطلب التشغيل اللي بعده قبل ما نخرج، حتى لو حصل خطأ
+      - name: chain next run
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sS -o /dev/null -w "dispatch HTTP %{http_code}\n" -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/chain.yml/dispatches" \
+            -d '{"ref":"main"}'
