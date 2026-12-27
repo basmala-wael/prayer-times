@@ -435,6 +435,7 @@ function chooseCity(id) {
 
   state.city = city;
   saveCityId(city.id); // نحفظ الاختيار عشان يفضل موجود لما تفتح الصفحة تاني
+  document.dispatchEvent(new CustomEvent('prayer-city-changed')); // نبلّغ شاشة الإشعارات
   closeSheet();
   el.cityName.textContent = city.name;
   load();

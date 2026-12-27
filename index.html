@@ -63,6 +63,16 @@
     </main>
 
     <footer class="footer">
+      <div class="notify-wrap" id="notifyWrap" hidden>
+        <button class="notify-btn" id="notifyBtn" type="button" hidden>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0-6 6v3.2c0 .7-.24 1.4-.68 1.95L4 16.2h16l-1.32-2.05A3.3 3.3 0 0 1 18 12.2V9a6 6 0 0 0-6-6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M10 19a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span id="notifyLabel">نبّهيني وقت الصلاة</span>
+        </button>
+        <p class="notify-note" id="notifyNote" hidden></p>
+      </div>
       <p>المواقيت من <span>Aladhan API</span> — طريقة الحساب: الهيئة المصرية العامة للمسح</p>
       <p class="footer-note">ممكن تفرق دقيقة أو دقيقتين حسب طريقة الحساب في كل مسجد.</p>
     </footer>
@@ -126,5 +136,6 @@
   <script src="cities.js"></script>
   <script src="lock.js"></script>
   <script src="app.js"></script>
+  <script src="notify.js"></script>
 </body>
 </html>

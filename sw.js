@@ -10,7 +10,7 @@
    ملاحظة: الملف ده بيشتغل بس على HTTPS أو localhost.
    ============================================================ */
 
-const CACHE_NAME = 'prayer-times-v3';
+const CACHE_NAME = 'prayer-times-v4';
 
 // ملفات الموقع الأساسية اللي بنحفظها من الأول
 const SHELL_FILES = [
@@ -20,6 +20,7 @@ const SHELL_FILES = [
   'cities.js',
   'lock.js',
   'app.js',
+  'notify.js',
   'manifest.webmanifest',
   'icon.svg',
   'icon-192.png',
@@ -77,6 +78,49 @@ self.addEventListener('fetch', function (event) {
       }).catch(function () { return cached; });
 
       return cached || fresh;
+    })
+  );
+});
+
+// ---------- 4) الإشعارات: استقبال رسالة من السيرفر ----------
+
+self.addEventListener('push', function (event) {
+  let payload = {};
+  try {
+    payload = event.data ? event.data.json() : {};
+  } catch (e) {
+    payload = { title: 'مواقيت الصلاة', body: event.data ? event.data.text() : '' };
+  }
+
+  const title = payload.title || 'حان وقت الصلاة';
+  const options = {
+    body: payload.body || '',
+    icon: 'icon-192.png',
+    badge: 'icon-192.png',
+    dir: 'rtl',
+    lang: 'ar',
+    tag: payload.tag || 'prayer',
+    renotify: true,
+    data: { url: payload.url || './' }
+  };
+
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+// ---------- 5) لما تدوس على الإشعار ----------
+
+self.addEventListener('notificationclick', function (event) {
+  event.notification.close();
+  const target = (event.notification.data && event.notification.data.url) || './';
+
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
+      for (let i = 0; i < list.length; i++) {
+        if (list[i].url.indexOf(self.registration.scope) === 0) {
+          return list[i].focus();
+        }
+      }
+      return self.clients.openWindow(target);
     })
   );
 });
