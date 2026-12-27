@@ -10,7 +10,7 @@
    ملاحظة: الملف ده بيشتغل بس على HTTPS أو localhost.
    ============================================================ */
 
-const CACHE_NAME = 'prayer-times-v4';
+const CACHE_NAME = 'prayer-times-v5';
 
 // ملفات الموقع الأساسية اللي بنحفظها من الأول
 const SHELL_FILES = [

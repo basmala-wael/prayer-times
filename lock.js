@@ -33,6 +33,31 @@
     closeBtn: document.getElementById('lockClose')
   };
 
+  // وضع العرض: لينك البورتفوليو بيجي بـ ?demo=1، والقفل بيتعطل في اللينك ده بس.
+  // التطبيق اللي على الشاشة الرئيسية بيفتح من غير ?demo، فالقفل بيفضل زي ما هو.
+  const DEMO_MODE = (function () {
+    try {
+      return new URLSearchParams(window.location.search).get('demo') === '1';
+    } catch (e) {
+      return false;
+    }
+  })();
+
+  if (DEMO_MODE) {
+    // نسيب سطر صغير يوضح إن القفل موجود بس متعطل في وضع العرض
+    const demoNote = document.getElementById('demoNote');
+    if (demoNote) demoNote.hidden = false;
+    // من غير قفل خالص: الدوال اللي app.js بينده عليها تبقى فاضية
+    window.PrayerLock = {
+      onPrayerReached: function () {},
+      afterLoad: function () {},
+      preview: function () {},
+      open: function () {},
+      close: function () {}
+    };
+    return;
+  }
+
   const SEEN_KEY = 'prayer-lock-seen'; // الصلوات اللي الشاشة ظهرت لها النهاردة
   const SHOT_HOLD_MS = 1800;           // قد إيه الصورة تفضل ظاهرة قبل ما الشاشة تتفتح
   const RETRY_MS = 4000;               // لو الكاميرا مشتغلتش، نحاول تاني كل 4 ثواني

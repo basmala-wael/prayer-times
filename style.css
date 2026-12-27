@@ -876,3 +876,18 @@ body.lock-open {
   max-width: 280px;
   margin: 0;
 }
+
+/* ---------- 16) سطر وضع العرض ---------- */
+
+.demo-note {
+  max-width: 460px;
+  margin: 10px auto 0;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(233, 201, 138, 0.35);
+  background: rgba(233, 201, 138, 0.08);
+  color: var(--gold);
+  font-size: 0.72rem;
+  text-align: center;
+  line-height: 1.7;
+}
