@@ -204,7 +204,11 @@ async function main() {
   const waitMs = first.next.at.getTime() - Date.now();
 
   if (waitMs > MAX_WAIT_MS) {
-    log('next prayer is', Math.round(waitMs / 60000), 'minutes away; leaving it to the next hourly run');
+    // الصلاة الجاية بعيدة أكتر من أقصى مدة مسموحة للتشغيل الواحد.
+    // بنستنى أقصى مدة مسموحة وبعدين بنسلّم الشغل للتشغيل اللي بعده
+    // (السلسلة بتبدأه لوحده)، بدل ما نخرج فورًا ونعمل لوب تشغيلات فاضي.
+    log('next prayer is', Math.round(waitMs / 60000), 'minutes away; sleeping', Math.round(MAX_WAIT_MS / 60000), 'minutes then handing over');
+    await sleep(MAX_WAIT_MS);
     return;
   }
 
