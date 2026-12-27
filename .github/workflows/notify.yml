@@ -1,0 +1,64 @@
+name: prayer-push
+
+# بيشتغل كل ساعة. كل تشغيل بيحسب الصلاة الجاية:
+# لو بعيدة أكتر من ~5 ساعات بيخرج، ولو قريبة بينام لحد دقيقتها ويبعت الإشعار.
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+    inputs:
+      test:
+        description: 'send a test notification now'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prayer-push
+  cancel-in-progress: true
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: install web-push
+        run: npm install --no-save --no-audit --no-fund web-push@3.6.7
+
+      - name: notify
+        env:
+          VAPID_PUBLIC: ${{ vars.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_SUBJECT: ${{ vars.VAPID_SUBJECT }}
+          LIST_URL: ${{ secrets.LIST_URL }}
+          TEST: ${{ github.event.inputs.test }}
+        run: node notify.mjs
+
+      # GitHub بيوقف الـ scheduled workflows بعد 60 يوم من غير أي نشاط في الريبو،
+      # فالخطوة دي بتعمل commit خفيف مرة كل يوم عشان تفضل شغالة.
+      - name: heartbeat
+        if: success()
+        run: |
+          if [ -f .heartbeat ]; then
+            last=$(cat .heartbeat)
+            now=$(date -u +%s)
+            lastts=$(date -u -d "$last" +%s 2>/dev/null || echo 0)
+            if [ $((now - lastts)) -lt 72000 ]; then
+              echo "heartbeat is fresh, nothing to do"
+              exit 0
+            fi
+          fi
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > .heartbeat
+          git config user.name "prayer-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add .heartbeat
+          git commit -m "heartbeat" || exit 0
+          git push || true
