@@ -1,0 +1,828 @@
+/* ============================================================
+   style.css — كل شكل الصفحة
+   ------------------------------------------------------------
+   بنشتغل mobile-first: الأول بنكتب شكل الموبايل،
+   وبعدين في آخر الملف بنغيّر الحاجات للشاشات الكبيرة.
+   ============================================================ */
+
+/* ---------- 1) الألوان والخطوط (متغيرات) ---------- */
+
+:root {
+  --bg: #070c1c;
+  --bg-soft: #101733;
+  --ink: #f5efe4;
+  --muted: #98a2c0;
+  --gold: #e9c98a;
+  --gold-deep: #c99a4e;
+  --line: rgba(255, 255, 255, 0.08);
+  --card: rgba(255, 255, 255, 0.045);
+  --radius: 26px;
+}
+
+/* ---------- 2) الأساسيات ---------- */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Tajawal', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ---------- 3) خلفية السماء ---------- */
+
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 20% 12%, rgba(233, 201, 138, 0.16), transparent 42%),
+    radial-gradient(circle at 82% 4%, rgba(120, 140, 220, 0.18), transparent 38%),
+    radial-gradient(circle at 50% 100%, rgba(60, 80, 160, 0.20), transparent 55%),
+    linear-gradient(180deg, #060a18 0%, #0a1128 45%, #0d1531 100%);
+}
+
+/* نجوم صغيرة متكررة */
+.sky::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 18%, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1.2px 1.2px at 28% 8%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1.6px 1.6px at 44% 24%, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(1.2px 1.2px at 66% 12%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 84% 28%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.2px 1.2px at 8% 46%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1.3px 1.3px at 92% 52%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1.1px 1.1px at 36% 40%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1.4px 1.4px at 58% 36%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1.2px 1.2px at 74% 44%, rgba(255, 255, 255, 0.35), transparent);
+  opacity: 0.9;
+}
+
+/* ---------- 4) الهيكل ---------- */
+
+.app {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 18px 16px 0;
+}
+
+.content {
+  display: block;
+}
+
+/* ---------- 5) الشريط العلوي ---------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink);
+  opacity: 0.92;
+}
+
+.brand-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--gold);
+}
+
+.city-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink);
+  font-size: 0.9rem;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.city-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(233, 201, 138, 0.35);
+}
+
+.city-btn svg {
+  width: 16px;
+  height: 16px;
+  color: var(--gold);
+}
+
+.city-btn .chevron {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+
+/* ---------- 6) الكارت الرئيسي ---------- */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 26px 20px 22px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 50% -10%, rgba(233, 201, 138, 0.18), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  text-align: center;
+}
+
+.hero-eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.badge {
+  display: inline-block;
+  margin-inline-start: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(233, 201, 138, 0.45);
+  color: var(--gold);
+  font-size: 0.7rem;
+  vertical-align: middle;
+}
+
+.hero-name {
+  margin-top: 4px;
+  font-family: 'El Messiri', 'Tajawal', sans-serif;
+  font-size: clamp(2.4rem, 11vw, 3rem);
+  font-weight: 600;
+  line-height: 1.2;
+  background: linear-gradient(180deg, #fbeccb 0%, var(--gold) 55%, var(--gold-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-time {
+  margin-top: 2px;
+  font-size: 1.05rem;
+  color: rgba(245, 239, 228, 0.75);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 7) دايرة العدّاد ---------- */
+
+.ring-wrap {
+  position: relative;
+  width: 232px;
+  max-width: 78vw;
+  aspect-ratio: 1 / 1;
+  margin: 14px auto 6px;
+}
+
+.ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.07);
+  stroke-width: 8;
+}
+
+.ring-progress {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(233, 201, 138, 0.45));
+  transition: stroke-dashoffset 0.9s linear;
+}
+
+.ring-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.countdown-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+.countdown {
+  font-size: 1.85rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  direction: ltr;
+}
+
+/* ---------- 8) التواريخ ---------- */
+
+.hero-dates {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+
+.hero-hijri {
+  font-size: 0.95rem;
+  color: var(--gold);
+}
+
+.hero-greg {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ---------- 9) قايمة الصلوات ---------- */
+
+.prayers {
+  margin-top: 14px;
+  padding: 6px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.prayers-title {
+  padding: 10px 16px 2px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.prayer-list {
+  list-style: none;
+}
+
+.prayer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.prayer:last-child {
+  border-bottom: none;
+}
+
+.p-name {
+  font-size: 1rem;
+}
+
+.p-time {
+  font-size: 0.95rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* الصلاة اللي جاية */
+.prayer.is-next {
+  background: linear-gradient(270deg, rgba(233, 201, 138, 0.16), rgba(233, 201, 138, 0.02));
+  border-bottom-color: transparent;
+}
+
+.prayer.is-next .p-name {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.prayer.is-next .p-name::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-inline-end: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(233, 201, 138, 0.9);
+  vertical-align: middle;
+}
+
+.prayer.is-next .p-time {
+  color: var(--gold);
+}
+
+/* الصلوات اللي عدّت */
+.prayer.is-past {
+  opacity: 0.45;
+}
+
+/* الشروق: مش صلاة، فشكله أهدى */
+.prayer.is-sunrise .p-name,
+.prayer.is-sunrise .p-time {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* ---------- 10) حالة التحميل ---------- */
+
+.skel {
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.05) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.skel-name {
+  width: 50%;
+  height: 42px;
+  margin: 10px auto 0;
+}
+
+.skel-ring {
+  width: 232px;
+  max-width: 78vw;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  margin: 16px auto;
+}
+
+.skel-line {
+  width: 65%;
+  height: 14px;
+  margin: 0 auto 6px;
+}
+
+.skel-row {
+  height: 50px;
+  margin: 8px;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ---------- 11) حالة الخطأ ---------- */
+
+.state {
+  padding: 18px 6px 8px;
+}
+
+.state-icon {
+  width: 44px;
+  height: 44px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.state h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.state p {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.retry {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(233, 201, 138, 0.5);
+  background: rgba(233, 201, 138, 0.12);
+  color: var(--gold);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.retry:hover {
+  background: rgba(233, 201, 138, 0.2);
+}
+
+/* ---------- 12) نافذة اختيار المدينة ---------- */
+
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 19;
+  background: rgba(4, 7, 18, 0.65);
+  backdrop-filter: blur(3px);
+}
+
+.sheet {
+  position: fixed;
+  z-index: 20;
+  inset-inline: 0;
+  bottom: 0;
+  max-height: 78vh;
+  padding: 18px 16px 26px;
+  border-radius: 24px 24px 0 0;
+  border-top: 1px solid var(--line);
+  background: linear-gradient(180deg, #131b3a 0%, #0d1430 100%);
+  overflow-y: auto;
+  animation: sheet-up 0.28s ease;
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sheet-head h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.sheet-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.city-search {
+  width: 100%;
+  margin: 14px 0 8px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.city-search::placeholder {
+  color: var(--muted);
+}
+
+.city-search:focus {
+  outline: none;
+  border-color: rgba(233, 201, 138, 0.5);
+}
+
+.city-list {
+  list-style: none;
+}
+
+.city-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.98rem;
+  text-align: start;
+}
+
+.city-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.city-item.is-current {
+  background: rgba(233, 201, 138, 0.1);
+  color: var(--gold);
+}
+
+.city-check {
+  font-size: 0.85rem;
+}
+
+.city-empty {
+  padding: 14px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+body.sheet-open {
+  overflow: hidden;
+}
+
+/* ---------- 13) الفوتر ---------- */
+
+.footer {
+  padding: 22px 6px 30px;
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+.footer span {
+  color: var(--gold);
+}
+
+.footer-note {
+  opacity: 0.75;
+}
+
+/* ---------- 14) الشاشات الكبيرة ---------- */
+
+@media (min-width: 820px) {
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 940px;
+    padding-top: 42px;
+  }
+
+  .content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .hero {
+    padding: 34px 28px 28px;
+  }
+
+  .prayers {
+    margin-top: 0;
+  }
+
+  .ring-wrap {
+    width: 260px;
+  }
+
+  .countdown {
+    font-size: 2.1rem;
+  }
+
+  .footer {
+    padding-bottom: 40px;
+  }
+}
+
+/* احترام إعداد تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  .ring-progress,
+  .skel,
+  .sheet {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ---------- 15) شاشة القفل وقت الصلاة ---------- */
+/* بتتغطي الصفحة كلها، ومفيش طريقة تقفليها غير لما تصوري المصلية.
+   مفيش زرار تخطي ولا رسالة بديلة: لو الكاميرا مش متاحة، الشاشة بتفضل
+   واقفة وبتحاول تفتح الكاميرا لوحدها. */
+
+.lock {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 18px;
+  overflow-y: auto;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(233, 201, 138, 0.14), transparent 55%),
+    linear-gradient(180deg, #0b1229 0%, #070c1c 55%, #04070f 100%);
+}
+
+/* لازم دي عشان خاصية hidden تشتغل مع display: flex */
+.lock[hidden] {
+  display: none;
+}
+
+.lock-glow {
+  position: absolute;
+  top: -12%;
+  left: 50%;
+  width: 460px;
+  height: 460px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(233, 201, 138, 0.18), transparent 65%);
+  pointer-events: none;
+}
+
+.lock-inner {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.lock-close {
+  position: absolute;
+  top: -6px;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+.lock-eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.lock-title {
+  margin-top: 2px;
+  font-family: 'El Messiri', 'Tajawal', sans-serif;
+  font-size: clamp(2.6rem, 13vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.15;
+  background: linear-gradient(180deg, #fbeccb 0%, var(--gold) 55%, var(--gold-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lock-time {
+  margin-top: 2px;
+  font-size: 1.05rem;
+  color: rgba(245, 239, 228, 0.78);
+  font-variant-numeric: tabular-nums;
+}
+
+/* إطار الكاميرا */
+.lock-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 46vh;
+  margin: 18px auto 12px;
+  border-radius: 24px;
+  border: 1px solid rgba(233, 201, 138, 0.35);
+  background: #060a16;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.lock-video,
+.lock-shot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+/* الفيديو بيظهر بس لما الكاميرا تكون شغالة */
+.lock[data-cam="live"] .lock-video {
+  display: block;
+}
+
+/* الصورة اللي اتاخدت */
+.lock[data-cam="done"] .lock-shot {
+  display: block;
+  animation: lock-flash 0.35s ease;
+}
+
+@keyframes lock-flash {
+  from { opacity: 0; transform: scale(1.04); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* شاشة "بنفتح الكاميرا" */
+.lock-loading {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.lock[data-cam="loading"] .lock-loading,
+.lock[data-cam="error"] .lock-loading {
+  display: flex;
+}
+
+.lock-spinner {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(233, 201, 138, 0.25);
+  border-top-color: var(--gold);
+  animation: lock-spin 0.9s linear infinite;
+}
+
+@keyframes lock-spin {
+  to { transform: rotate(360deg); }
+}
+
+
+.lock-hint {
+  font-size: 0.9rem;
+  color: rgba(245, 239, 228, 0.8);
+}
+
+/* لو الكاميرا مش شغالة، الجملة دي مش ليها معنى فنخفيها */
+.lock[data-cam="error"] .lock-hint {
+  display: none;
+}
+
+.lock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #f4dca9 0%, var(--gold) 45%, var(--gold-deep) 100%);
+  color: #24190a;
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow: 0 12px 26px rgba(201, 154, 78, 0.28);
+}
+
+.lock-btn:active {
+  transform: translateY(1px);
+}
+
+/* زرار التصوير بيظهر بس لما الكاميرا تكون شغالة */
+.lock-btn-shoot {
+  display: none;
+}
+
+.lock[data-cam="live"] .lock-btn-shoot {
+  display: inline-flex;
+}
+
+.lock-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.lock-foot {
+  margin-top: 16px;
+  font-size: 0.7rem;
+  color: rgba(152, 162, 192, 0.7);
+}
+
+body.lock-open {
+  overflow: hidden;
+}
+

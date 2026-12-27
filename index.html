@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080d1e" />
+  <title>مواقيت الصلاة</title>
+  <meta name="description" content="مواقيت الصلاة اليومية لأي مدينة مصرية، مع عدّاد للصلاة القادمة والتاريخ الهجري." />
+
+  <!-- الخطوط: El Messiri للعناوين و Tajawal للنصوص -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- بيانات تطبيق الويب (PWA): الاسم والأيقونة واللون -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="المواقيت" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <!-- الأيقونة اللي بتظهر في تاب المتصفح -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%8C%99%3C/text%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- خلفية السماء والنجوم: شكل بس، مش محتوى -->
+  <div class="sky" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span>مواقيت الصلاة</span>
+      </div>
+
+      <!-- زرار اختيار المدينة -->
+      <button class="city-btn" id="cityBtn" type="button" aria-haspopup="dialog" aria-controls="citySheet">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+        <span id="cityName">المنصورة</span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </header>
+
+    <main class="content">
+      <!-- الكارت الرئيسي: الصلاة القادمة والعدّاد -->
+      <section class="hero" id="hero" aria-live="polite" aria-busy="true">
+        <!-- المحتوى بيتكتب من js/app.js -->
+      </section>
+
+      <!-- قايمة الصلوات -->
+      <section class="prayers" id="prayersCard" aria-label="مواقيت الصلوات">
+        <!-- المحتوى بيتكتب من js/app.js -->
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>المواقيت من <span>Aladhan API</span> — طريقة الحساب: الهيئة المصرية العامة للمسح</p>
+      <p class="footer-note">ممكن تفرق دقيقة أو دقيقتين حسب طريقة الحساب في كل مسجد.</p>
+    </footer>
+  </div>
+
+  <!-- نافذة اختيار المدينة (بتفتح من تحت) -->
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+  <section class="sheet" id="citySheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+    <div class="sheet-head">
+      <h2 id="sheetTitle">اختاري المدينة</h2>
+      <button class="sheet-close" id="sheetClose" type="button" aria-label="إغلاق">✕</button>
+    </div>
+    <input class="city-search" id="citySearch" type="search" placeholder="دوّري على مدينة…" aria-label="بحث عن مدينة" />
+    <ul class="city-list" id="cityList"></ul>
+  </section>
+
+  <!-- ===== شاشة القفل: بتظهر لوحدها لما ميعاد الصلاة يجي، ومبتتفتحش غير لما تتصور المصلية ===== -->
+  <!-- data-cam بتتحكم في اللي ظاهر جوه الشاشة: loading / live / done / error -->
+  <section class="lock" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle" data-cam="loading" hidden>
+    <div class="lock-glow" aria-hidden="true"></div>
+
+    <div class="lock-inner">
+      <!-- زرار الإغلاق: بيظهر في وضع التجربة بس -->
+      <button class="lock-close" id="lockClose" type="button" aria-label="إغلاق التجربة" hidden>✕</button>
+
+      <p class="lock-eyebrow" id="lockEyebrow">حان وقت الصلاة</p>
+      <h2 class="lock-title" id="lockTitle">المغرب</h2>
+      <p class="lock-time" id="lockTime"></p>
+
+      <!-- مكان الكاميرا -->
+      <div class="lock-stage" id="lockStage">
+        <video class="lock-video" id="lockVideo" playsinline muted autoplay></video>
+        <img class="lock-shot" id="lockShot" alt="الصورة اللي صورتيها" />
+        <canvas id="lockCanvas" hidden></canvas>
+
+        <div class="lock-loading">
+          <span class="lock-spinner" aria-hidden="true"></span>
+          <span>بنفتح الكاميرا…</span>
+        </div>
+      </div>
+
+      <p class="lock-hint" id="lockHint">صوّري المصلية عشان الشاشة تتفتح</p>
+
+      <button class="lock-btn lock-btn-shoot" id="lockShoot" type="button">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2a1 1 0 0 0 .83-.45l.74-1.1A1 1 0 0 1 10.1 4h3.8a1 1 0 0 1 .83.45l.74 1.1a1 1 0 0 0 .83.45h1.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle cx="12" cy="12.2" r="3.2" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+        صوّري المصلية
+      </button>
+
+      <p class="lock-foot">الكاميرا بتفتح بإذنك، والصورة مش بتتسجل ولا بتتبعت لحتة.</p>
+    </div>
+  </section>
+
+  <noscript>
+    <p style="text-align:center;padding:16px;color:#e9c98a">الصفحة محتاجة JavaScript عشان تجيب المواقيت وتحسب العدّاد.</p>
+  </noscript>
+
+  <!-- الترتيب مهم: بيانات المدن الأول، وبعدين شاشة القفل، وبعدين منطق الصفحة -->
+  <script src="cities.js"></script>
+  <script src="lock.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
