@@ -197,7 +197,13 @@ async function main() {
     log('next for', group.sample.city || '?', 'is', next.label, 'at', next.at.toISOString(), '(', arabicTime(next.at, next.tz), ')');
   }
 
-  if (!upcoming.length) return;
+  if (!upcoming.length) {
+    // مفيش صلاة جاية (غالبًا Aladhan بيرجع فشل). لو خرجنا فورًا، التشغيل اللي
+    // بعده هيبدأ في نفس اللحظة ونعمل حلقة تشغيلات كل ~30 ثانية. فبناخد فاصل.
+    log('no upcoming prayer at all; backing off 5 minutes before handing over');
+    await sleep(5 * 60 * 1000);
+    return;
+  }
   upcoming.sort((a, b) => a.next.at - b.next.at);
 
   const first = upcoming[0];
@@ -229,6 +235,14 @@ async function main() {
     });
     log('prayer', item.next.label, 'sent to', sent, 'device(s)');
   }
+
+  // بنستنى لحد ما نافذة السماح تقفل قبل ما نخرج: التشغيل اللي بعده بيتطلب
+  // من خطوة chain next run بعد ما نخلص، فلو خرجنا فورًا بيلاقي نفس الصلاة
+  // لسه جوه الـGRACE ويبعتها تاني — وده كان بيعمل 6-7 إشعارات متطابقة
+  // وموجة تشغيلات كل صلاة.
+  const holdMs = GRACE_MS + 30000;
+  log('holding', Math.round(holdMs / 1000), 'seconds so the next run starts past the grace window');
+  await sleep(holdMs);
 }
 
 main().catch(err => {
